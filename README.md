@@ -196,6 +196,36 @@ Browser
 
 **Response:** The server sends an HTTP response back across the network to your the browser, which then renders and displays the page on your screen.
 
+# Part 7 - Investigate one unknown
+
+## Reverse Proxy
+
+**Concept:** A reverse proxy is a server that sits in front of web servers and forwards client requests to those web servers on behalf of those clients, like a middleman.
+
+**What problem does it solve?**
+
+- To avoid state or institutional browsing restrictions: Some governments, schools, and other organizations use firewalls to give their users access to a limited version.
+Typically, when you open a website, your computer communicates directly with it, which is detected and blocked by the firewall. A direct proxy acts as an intermediary. Instead of accessing the blocked site directly, you connect to the proxy server, which is not blocked, which then accesses the desired site on your behalf and forwards the page content to you.
+
+- To block access to certain content: reverse proxies can also be set up to block a group of users from accessing certain sites. An organization network might be configured to connect to the web through a proxy which enables content filtering rools.
+
+- To protect users identity online: in some cases, regular Internet users simply desire increased anonymity online, but in other cases, Internet users live in places where the government can impose serious consequences to political dissidents. Criticizing the government in a web forum or on social media can lead to fines or imprisonment for these users. If one of these dissidents uses a forward proxy to connect to a website where they post politically sensitive comments, the IP address used to post the comments will be harder to trace back to the dissident. Only the IP address of the proxy server will be visible.
+
+**How does it work?**
+
+First, the proxy terminates the inbound connection. TLS is decrypted at the edge so the proxy can inspect the request. The proxy has full visibility into headers, paths, and methods. Second, the proxy authenticates the identity. Third, the proxy evaluates authorization per route. Each path, and each HTTP method on that path, can carry its own access rule. A request might be allowed for one user and denied for another.
+Fourth, the proxy forwards the request to the appropriate backend, often attaching verified identity claims as headers. Applications can act on identity without re-implementing authentication. Finally, the proxy logs the outcome: who made the request, what they tried to reach, whether they were allowed, and why. Because every request passes through this layer, the access log becomes a canonical audit trail, independent of any individual application's logging. A reverse proxy ensures that policy changes are made in one place and take effect for every route behind the proxy.
+
+**Where might a developer encounter it?**
+
+A developer might encounter it in developing websites with institutional browsing restrictions, to block access to certain content or to protect users identity online.
+
+**What did I not understand at first?**
+
+TLS, HTTP/2, HTTP/3, JWT
+
+
+
 
 
 
