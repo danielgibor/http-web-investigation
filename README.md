@@ -161,6 +161,40 @@ The request sends a GET request to the server and returns information about the 
 
 The request needs a body because we are trying to post/ to append a new issue.
 
+# Part 6 - Explain the journey
+
+```text
+Browser
+   |
+   | DNS
+   ▼
+IP address
+   |
+   | HTTPS
+   ▼
+Server
+   |
+   | application
+   ▼
+Response
+   |
+   |
+   ▼
+Browser
+```
+
+### What happens from the moment a user enters a URL until the browser receives the response:
+
+
+**Browser:** When you type an URL into the browser, the browser needs to find out where that website lives on the internet.
+
+**DNS:** Computers locate each other using numerical IP addresses rather than human-readable domain name, then אhe browser sends a request to a DNS server—which acts like the internet's phonebook—to translate the domain name into the website's IP address.
+
+**HTTPS:** Once the browser has the IP address, it establishes a connection with the destination server using HTTPS and sends an HTTP request asking for the webpage.
+
+**Server:** The web server receives the request and passes it to the pplication. The application processes the request.
+
+**Response:** The server sends an HTTP response back across the network to your the browser, which then renders and displays the page on your screen.
 
 
 
